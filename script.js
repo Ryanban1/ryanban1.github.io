@@ -15,9 +15,6 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
-  const yearEl = $("#year");
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
   const toggle = $(".theme-toggle");
   if (toggle) {
     toggle.addEventListener("click", () => {

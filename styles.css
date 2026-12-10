@@ -126,7 +126,7 @@ li::marker { color: var(--muted); }
 .numbers .big { display: block; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .numbers .what { display: block; color: var(--muted); font-size: 0.95rem; }
 
-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; position: relative; padding-top: 32px; padding-bottom: 48px; color: var(--muted); font-size: 0.9rem; }
+footer .wrap { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; position: relative; padding-top: 32px; padding-bottom: 48px; color: var(--muted); font-size: 0.9rem; }
 footer .wrap::before { content: ""; position: absolute; top: 0; left: var(--pad); right: var(--pad); border-top: 1px solid var(--line); }
 footer a { color: var(--muted); }
 footer a:hover { color: var(--ink); }
