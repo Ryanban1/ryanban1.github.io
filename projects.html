@@ -32,13 +32,14 @@
   <main class="wrap">
     <div class="intro">
       <h1>Projects</h1>
-      <p class="bio">Hardware I've designed, wired and tested. Each one covers the problem, what I built, and how it turned out.</p>
+      <p class="bio">Hardware I've designed, wired and tested.</p>
     </div>
 
     <section class="sec">
       <h2>All projects</h2>
       <!-- Add a row here for each new project -->
       <ul class="rows">
+        <li><a href="#project-2">Ankle-Worn Cadence Tracker</a><span class="right">Nov – Dec 2026</span></li>
         <li><a href="#project-1">Theft-Deterrent Security System</a><span class="right">Jul – Aug 2025</span></li>
       </ul>
     </section>
@@ -65,21 +66,21 @@
 
         <section class="sec" style="order:3">
           <h2>Exploded view</h2>
-          <p>The real parts from my Onshape assembly, taken apart one layer at a time. The mounting layer is the piece that made the design work: one printed plate that holds every component above the Raspberry Pi.</p>
+          <p>The real parts from my Onshape assembly, taken apart one layer at a time. The mounting layer is one printed plate on standoffs above the Raspberry Pi 4, and it holds the camera, GPS, IMU, buzzer and LED.</p>
         </section>
 
         <section class="sec" style="order:5">
           <h2>My role</h2>
           <div>
             <p>I did all of the CAD on a five-person team, designing the physical device in Onshape. I also split the wiring with one teammate, connecting the Raspberry Pi, camera, IMU, alarm, and flashing LED into one working product, while the rest of the team wrote the software.</p>
-            <p style="margin-top:12px">With my teammates, I helped validate demand through surveys and interviews and pitched the product as a startup.</p>
+            <p style="margin-top:12px">We built it at the Wharton Management &amp; Technology Summer Institute, so it also had to work as a business. With my teammates, I helped validate demand through surveys and interviews and pitched the product as a startup.</p>
           </div>
         </section>
 
         <section class="sec" style="order:6">
           <h2>Problem</h2>
           <div>
-            <p>People often have to leave their belongings unattended in places like libraries, cafés, or airports, with no way of knowing if someone takes them. We set out to build an affordable device that watches over your things and alerts you the moment someone gets too close or takes an item. The challenge was building a fully working prototype that customers would actually want in under three weeks, along with a plan to grow it into a company.</p>
+            <p>People often have to leave their belongings unattended in places like libraries, cafés, or airports, with no way of knowing if someone takes them. We set out to build an affordable device that watches over your things. A camera running OpenCV watches for someone coming close, and an IMU feels the device being picked up or moved. Either one sends a push notification to your phone and sets off an alarm and a flashing LED, and you can open the live camera feed in the app any time. We had under three weeks to get to a fully working prototype people would actually want, along with a plan to grow it into a company.</p>
             <dl class="facts" style="margin-top:20px">
               <div><dt>Requirement</dt><dd>Fully working prototype that customers were willing to adopt</dd></div>
               <div><dt>Timeline</dt><dd>Under 3 weeks from start to finished prototype</dd></div>
@@ -92,11 +93,11 @@
         <section class="sec" style="order:7">
           <h2>Process</h2>
           <div>
-            <p>We started from the program's theme of "connecting with one another," narrowed hundreds of ideas down to one, and then I designed the device's casing around a Raspberry Pi, refining it through several rounds of fit issues until it held every component cleanly.</p>
+            <p>We started from the program's theme of "connecting with one another." Between the five of us we had 250 ideas before we picked this one, and from there most of my time went into the casing.</p>
             <ol class="steps">
               <li><strong>Research &amp; concepts</strong> Each of us brainstormed 50 ideas around the program's theme. We discussed them as a group and used a decision matrix to choose the theft-deterrent device.</li>
-              <li><strong>Design</strong> We first chose the Raspberry Pi and the components it would run. We originally wanted a small, slim device, but decided a larger, more intimidating one would deter theft better. Besides the camera, we added an IMU so the device can tell from its own acceleration when it is picked up or moved, which is how it knows something is being stolen. I designed a mounting layer on top of the Raspberry Pi to hold every component, with openings in the casing for the LED and camera. I split the case into three parts: a main casing for five faces, a mounting layer for all the components, and a lid as the final face. This kept the design simple and easy for the team to build around.</li>
-              <li><strong>Iteration</strong> My first design used two forward-angled cameras for about 180° of view. For the prototype, we switched to one internally mounted camera and a webcam mounted on the back. Because I fit the case tightly to the Raspberry Pi's shape, early versions blocked some ports, including the microSD slot we needed. I went through several iterations to fix the fit until the casing worked well.</li>
+              <li><strong>Design</strong> We chose the Raspberry Pi first, then the components it would run. We originally wanted a small, slim device, but decided a larger, more intimidating one would deter theft better. Besides the camera, we added an IMU so the device can tell from its own acceleration when it's picked up or moved. I split the case into three parts: a main casing for five of the faces, a mounting layer on top of the Raspberry Pi that holds every component, and a lid as the sixth face. The casing has openings for the LED and camera.</li>
+              <li><strong>Iteration</strong> My first design used two forward-angled cameras for about 180° of view. For the prototype, we switched to one camera mounted inside and added a webcam on the back. One camera can only watch one side, so the webcam gave us a whole second field of view. Its much higher resolution and frame rate also made detection better, and it made the device look more intimidating. I had fit the case tightly around the Raspberry Pi, and early versions blocked some of its ports, including the microSD slot we needed, so I went through several more versions to fix the fit.</li>
               <li><strong>Build &amp; test</strong> We 3D printed the casing and wired the Raspberry Pi, cameras, IMU, alarm, and LED inside it. We tested the prototype in a restaurant, across our dorm building, and outdoors. In each setting, we walked past it at a distance, walked toward it, reached for it, and picked it up and shook it, while monitoring everything through the app to confirm that push notifications and the live camera feed worked when they were needed.</li>
               <li><strong>Validation</strong> Once the prototype and financials were done, we surveyed our program cohort and friends and posted on Reddit to gauge how well the product met people's needs and whether they would use it.</li>
             </ol>
@@ -112,7 +113,7 @@
           </figure>
         </div>
         <div class="media-slot" style="order:4">
-          <figure class="explode" data-model="assets/models/guardit.glb" tabindex="0" aria-label="Exploded diagram. Use the buttons, or the left and right arrow keys, to step through it.">
+          <figure class="explode" data-model="assets/models/guardit.glb" data-config="guardit" tabindex="0" aria-label="Exploded diagram. Use the buttons, or the left and right arrow keys, to step through it.">
             <div class="explode-stage" role="img" aria-label="Exploded diagram of the GuardIt device: main casing at the bottom, then the Raspberry Pi 4, the mounting layer, the camera, GPS, IMU, buzzer and LED, and the lid on top. The standoffs between layers come apart too.">
               <svg aria-hidden="true"></svg>
               <p class="explode-status">Loading 3D model…</p>
@@ -158,6 +159,166 @@
       </section>
     </article>
     <!-- END PROJECT 1 -->
+
+    <!-- PROJECT 2 -->
+    <article id="project-2" class="case">
+      <div class="case-text">
+        <div class="intro" style="padding-top:56px;order:0">
+          <h1>Ankle-Worn Cadence Tracker</h1>
+          <p class="sub">ECE 5 at UC Santa Barbara · Team of 3 · Nov – Dec 2026</p>
+        </div>
+
+        <section class="sec" style="order:2">
+          <h2>Overview</h2>
+          <dl class="facts">
+            <div><dt>My role</dt><dd>CAD lead and circuit design</dd></div>
+            <div><dt>Timeframe</dt><dd>Nov 2026 – Dec 2026, about 15 hours of build time</dd></div>
+            <div><dt>Team</dt><dd>3 people</dd></div>
+            <div><dt>Tools</dt><dd>Onshape, KiCad, soldering, XIAO ESP32-C3, MPU-6050</dd></div>
+          </dl>
+        </section>
+
+        <section class="sec" style="order:3">
+          <h2>Exploded view</h2>
+          <p>The real parts from my Onshape assembly, taken apart one layer at a time. The hinged lid swings open first, then the battery, the electronics, and the mini breadboard lift out of the enclosure.</p>
+        </section>
+
+        <section class="sec" style="order:4">
+          <h2>Problem</h2>
+          <div>
+            <p>Cadence is the number of steps a runner takes per minute (SPM). A cadence of 160–180 SPM is commonly considered ideal for energy efficiency and good form, but it's hard to tell where you are mid-run without looking at a watch or counting. For ECE 5, my team built the Ankle Marathoner to help runners and walkers improve their form. It's a small device that straps to your ankle, measures cadence, and uses a single LED to tell you when you've drifted out of that range.</p>
+            <dl class="facts" style="margin-top:20px">
+              <div><dt>Goal</dt><dd>A working MVP to demo at a science-fair-style showcase</dd></div>
+              <div><dt>Size</dt><dd>Small enough to sit at the ankle while running</dd></div>
+              <div><dt>Timeline</dt><dd>4 weeks, about 15 hours total</dd></div>
+              <div><dt>Cost</dt><dd>$23.69 in parts</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="sec" style="order:5">
+          <h2>How it works</h2>
+          <div>
+            <p>Inside the enclosure are a Seeed Studio XIAO ESP32-C3, an MPU-6050 accelerometer and gyroscope, a red LED, and a 3.7 V, 750 mAh LiPo battery behind a rocker switch. An elastic velcro strap holds it on the ankle. We picked the XIAO because it's tiny and can charge the battery itself: with the switch on, plugging it into USB-C recharges the LiPo. It reads the MPU-6050 over I2C at 100 kHz, works out steps per minute, and drives the LED as the only output:</p>
+            <dl class="facts" style="margin-top:20px">
+              <div><dt>Below 160 SPM</dt><dd>LED blinks slowly: speed up your steps (it also blinks slowly once you stop)</dd></div>
+              <div><dt>Above 180 SPM</dt><dd>LED blinks quickly: slow your steps down</dd></div>
+              <div><dt>160–180 SPM</dt><dd>LED stays off: cadence is on target</dd></div>
+            </dl>
+            <p style="margin-top:20px">Every 80 ms the firmware reads the gyroscope's z-axis, which is how fast the ankle is rotating. The gyro is set to ±250 deg/s with the MPU-6050's low-pass filter on. A swing starts when the reading drops below −38 deg/s and ends when it climbs back above 10 deg/s, which is about when the foot lands. The second, deeper threshold keeps small wobbles out: a swing only counts as a step if it also got below −48 deg/s, lasted between 240 and 1,400 ms, and came at least 500 ms after the last step. Cadence comes from the times of the last five steps, doubled because the device only sees one ankle. If no step shows up for 3.5 s, or twice the average stride if that's longer, cadence drops to zero. The LED blinks by checking elapsed time instead of calling <code>delay()</code>, so step detection never pauses.</p>
+          </div>
+        </section>
+
+        <section class="sec" style="order:6">
+          <h2>My role</h2>
+          <div>
+            <p>I led the CAD on a three-person team and designed the circuit. In Onshape I built the enclosure around the electronics and kept it simple so I could change it quickly if the fit was wrong.</p>
+            <p>In KiCad I planned most of how the XIAO, MPU-6050, and LED connect, and I soldered some of the connections. My teammates wrote most of the firmware.</p>
+          </div>
+        </section>
+
+        <section class="sec" style="order:7">
+          <h2>Process</h2>
+          <ol class="steps">
+            <li><strong>Parts</strong> We wanted the device as small as possible, so we chose the XIAO ESP32-C3 for its size and the MPU-6050 to track the ankle's motion, with one LED for all of the feedback. The sensor, LED and breadboard came from our Arduino kit, so we only paid for the XIAO ($9.90), the battery ($7.79) and the strap ($6.00).</li>
+            <li><strong>Prototype</strong> Our parts hadn't arrived by the second lab, so we wrote the code and wired the circuit on an Arduino, powered from our laptops. That got step detection working before we had the real hardware, and I worked on the CAD at the same time.</li>
+            <li><strong>Circuit</strong> I laid out the circuit in KiCad. The MPU-6050 talks to the XIAO over I²C, with SDA on D4, SCL on D5 and its AD0 pin tied to ground. The LED runs off D10 through a 220 Ω resistor. The battery feeds the XIAO's VBAT pin through the rocker switch.</li>
+            <li><strong>Enclosure</strong> I designed the enclosure in Onshape: a box with a hinged lid and a hole in the wall for the status LED. The first print was far too weak and too small for everything inside. We had also just moved the electronics onto a breadboard, so I remade the enclosure bigger to fit the battery and the mini breadboard.</li>
+            <li><strong>Build</strong> We ported the code from the Arduino to the ESP32 and switched from laptop power to the battery. At first we soldered every connection straight to the microcontroller, but the pins kept breaking since our form factor required bending the pins, so for the MVP we moved everything onto the mini breadboard. The breadboard is most of the reason the device is as big as it is.</li>
+            <li><strong>Testing</strong> We wore it on an ankle while walking, printed out the steps and cadence it measured, and compared them with our own manual counts. Its cadence was within ±2%. The battery was the weak spot: it lasted about 3 hours when our estimate said 18. Draining 750 mAh in 3 hours works out to roughly 250 mA on average, against the roughly 40 mA our estimate assumed. We may have left the ESP32's Wi-Fi on, or the battery may have been faulty.</li>
+            <li><strong>Showcase</strong> We presented the finished MVP at a science-fair-style showcase. Apart from the breaking pins, the bad first print and the battery, we didn't run into any other issues.</li>
+          </ol>
+        </section>
+
+        <section class="sec" style="order:7">
+          <h2>What's next</h2>
+          <div>
+            <p>The biggest improvement is size. Moving from the breadboard to a soldered vector board would cut the device's size by about 50%. I think it could shrink by around 75% by skipping the board entirely and wiring the parts directly with trimmed wires. The team also talked about tracking pace, which would mean adding GPS.</p>
+          </div>
+        </section>
+      </div>
+      <div class="case-media">
+        <div class="media-slot" style="order:1">
+          <figure class="case-hero">
+            <img class="light-only" src="ankle_marathoner_light.png" alt="Onshape render of the cadence tracker enclosure with its hinged lid open, showing the battery, XIAO ESP32-C3, MPU-6050 and LED on a mini breadboard inside" />
+            <img class="dark-only" src="ankle_marathoner_dark.png" alt="Onshape render of the cadence tracker enclosure with its hinged lid open, showing the battery, XIAO ESP32-C3, MPU-6050 and LED on a mini breadboard inside" />
+            <figcaption>Full CAD assembly in Onshape</figcaption>
+          </figure>
+        </div>
+        <div class="media-slot" style="order:3">
+          <figure class="explode" data-model="assets/models/ankle_marathoner.glb" data-config="ankle" tabindex="0" aria-label="Exploded diagram. Use the buttons, or the left and right arrow keys, to step through it.">
+            <div class="explode-stage" role="img" aria-label="Exploded diagram of the cadence tracker: the hinged lid swings open, then the 3.7 V battery, the XIAO ESP32-C3 with the MPU-6050 and LED, and the mini breadboard lift out of the enclosure one layer at a time.">
+              <svg aria-hidden="true"></svg>
+              <p class="explode-status">Loading 3D model…</p>
+            </div>
+            <figcaption class="explode-bar">
+              <span class="explode-step" aria-live="polite">Step 0 of 4 - Assembled</span>
+              <span class="explode-controls">
+                <button type="button" data-act="prev" aria-label="Previous step">←</button>
+                <button type="button" data-act="play">Play</button>
+                <button type="button" data-act="next" aria-label="Next step">→</button>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="media-slot" style="order:5">
+          <figure>
+            <div class="chart">
+              <svg viewBox="0 0 480 262" role="img" aria-label="Example gyroscope z-axis trace sampled every 80 milliseconds. A shallow dip reaches −44, crosses −38 but never passes −48, so it is ignored. A deeper swing crosses −38, bottoms out at −70, past −48, then rises above +10, and is counted as one step.">
+                <g font-size="11" fill="var(--muted)" font-family="inherit">
+                  <text x="44" y="64" text-anchor="end">+10</text>
+                  <text x="44" y="84" text-anchor="end">0</text>
+                  <text x="44" y="160" text-anchor="end">−38</text>
+                  <text x="44" y="180" text-anchor="end">−48</text>
+                  <text x="258" y="256" text-anchor="middle">time (one sample every 80 ms)</text>
+                </g>
+                <rect x="322" y="14" width="96" height="226" rx="4" fill="var(--accent)" opacity="0.1" />
+                <line x1="50" y1="80" x2="466" y2="80" stroke="var(--line)" />
+                <g stroke="var(--muted)" stroke-dasharray="3 4" stroke-width="1">
+                  <line x1="50" y1="60" x2="466" y2="60" />
+                  <line x1="50" y1="156" x2="466" y2="156" />
+                  <line x1="50" y1="176" x2="466" y2="176" />
+                </g>
+                <polyline fill="none" stroke="var(--ink)" stroke-width="1.75" stroke-linejoin="round" points="50,72 66,68 82,74 98,70 114,76 130,100 146,140 162,162 178,168 194,152 210,110 226,80 242,72 258,74 274,70 290,78 306,120 322,170 338,204 354,220 370,196 386,150 402,96 418,56 434,44 450,64 466,72" />
+                <g fill="var(--ink)">
+                  <circle cx="50" cy="72" r="2"/><circle cx="66" cy="68" r="2"/><circle cx="82" cy="74" r="2"/><circle cx="98" cy="70" r="2"/><circle cx="114" cy="76" r="2"/><circle cx="130" cy="100" r="2"/><circle cx="146" cy="140" r="2"/><circle cx="162" cy="162" r="2"/><circle cx="178" cy="168" r="2"/><circle cx="194" cy="152" r="2"/><circle cx="210" cy="110" r="2"/><circle cx="226" cy="80" r="2"/><circle cx="242" cy="72" r="2"/><circle cx="258" cy="74" r="2"/><circle cx="274" cy="70" r="2"/><circle cx="290" cy="78" r="2"/><circle cx="306" cy="120" r="2"/><circle cx="338" cy="204" r="2"/><circle cx="354" cy="220" r="2"/><circle cx="370" cy="196" r="2"/><circle cx="386" cy="150" r="2"/><circle cx="402" cy="96" r="2"/><circle cx="434" cy="44" r="2"/><circle cx="450" cy="64" r="2"/><circle cx="466" cy="72" r="2"/>
+                </g>
+                <circle cx="322" cy="170" r="4" fill="var(--accent)" />
+                <circle cx="418" cy="56" r="4" fill="var(--accent)" />
+                <g font-size="11" font-family="inherit">
+                  <text x="178" y="198" text-anchor="middle" fill="var(--muted)">too shallow: ignored</text>
+                  <text x="316" y="194" text-anchor="end" fill="var(--accent)">swing starts</text>
+                  <text x="362" y="236" fill="var(--accent)">passes −48</text>
+                  <text x="410" y="36" text-anchor="end" fill="var(--accent)">step counted</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption>How the firmware picks out a step from the gyroscope's z-axis reading</figcaption>
+          </figure>
+        </div>
+        <div class="media-slot" style="order:6">
+          <figure class="media">
+            <img loading="lazy" src="ankle_marathoner_schematic.png" alt="KiCad schematic: the MPU-6050's SDA and SCL connect to the XIAO ESP32-C3's D4 and D5, the LED connects to D10 through a 220 ohm resistor, and the 3.7 V battery connects to VBAT through an SPDT switch" />
+            <figcaption>Circuit schematic in KiCad</figcaption>
+          </figure>
+        </div>
+        <div class="media-slot" style="order:8">
+          <figure class="media">
+            <img loading="lazy" src="ECE_5_ankle_marathoner_poster.jpg" alt="Ankle Marathoner showcase poster with the abstract, how it works, KiCad schematic, materials list, exploded CAD view, and photos of the device on an ankle and its wiring" />
+            <figcaption>Showcase poster</figcaption>
+          </figure>
+        </div>
+      </div>
+      <section class="sec results">
+        <h2>Results</h2>
+        <div class="numbers">
+          <div><span class="big">15 hrs</span><span class="what">Concept to working MVP, over 4 weeks</span></div>
+          <div><span class="big">±2%</span><span class="what">Cadence accuracy against manual counts</span></div>
+          <div><span class="big">$23.69</span><span class="what">Total cost of parts</span></div>
+        </div>
+      </section>
+    </article>
+    <!-- END PROJECT 2 -->
   </main>
 
   <footer>

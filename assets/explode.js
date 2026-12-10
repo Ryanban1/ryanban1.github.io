@@ -3,10 +3,50 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
-const fig = document.querySelector(".explode");
-if (fig) init(fig);
+// Each figure names its config with data-config. Part numbers index the children of the model's root node.
+// A group with `hinge` swings open around an axis instead of lifting: `point` is on the axis (model units),
+// `axis` is "x", "y" or "z", and `angle` is the rotation from the model's exported pose back to closed.
+// `boards` lists parts whose plain (grey or black) circuit-board faces get the board tint; GuardIt's Pi board is
+// found by its green color instead. Pads and connectors on those parts keep the normal part color.
+// `turn` spins the whole model around the vertical axis (radians) to choose which side faces the viewer.
+const CONFIGS = {
+  guardit: {
+    gap: 0.016,
+    groups: [
+      { label: "Lid",                  note: "3D printed · closes the top",        step: 1, kind: "plastic", parts: [11] },
+      { label: "Camera, GPS, IMU, buzzer & LED", note: "Pi Camera v2.1 · u-blox GPS", step: 2, kind: "parts", parts: [3, 5, 7, 8, 12, 14, 24, 26] },
+      {                                                                             step: 2, kind: "plastic", parts: [10, 15, 16, 21] },   // upper standoffs
+      { label: "Mounting layer",       note: "3D printed · holds every component", step: 3, kind: "focal",   parts: [2] },
+      {                                                                             step: 3, kind: "plastic", parts: [1, 20, 28, 29] },    // lower standoffs
+      { label: "Raspberry Pi 4",       note: "Model B · runs the alarm and app",   step: 4, kind: "parts",   parts: [0, 4, 6, 9, 13, 17, 18, 22, 23, 25, 27] },
+      { label: "Main casing",          note: "3D printed · five faces",            step: 1, kind: "plastic", parts: [19] }
+    ],
+    steps: ["Assembled", "Lid off", "Camera, GPS, IMU, buzzer & LED out", "Mounting layer out", "Raspberry Pi out"]
+  },
+  ankle: {
+    gap: 0.007,
+    turn: -Math.PI / 2,   // hinge at the back left and LED on the right, like the CAD render
+    groups: [
+      { label: "Hinged lid",           note: "3D printed · closes over the electronics", step: 1, kind: "plastic", parts: [26],
+        hinge: { point: [0, 0.0364, 0.02895], axis: "x", angle: -Math.PI } },
+      { label: "3.7 V LiPo battery",   note: "Feeds the XIAO's VBAT pin",          step: 2, kind: "parts",   parts: [5, 36] },
+      { label: "XIAO, MPU-6050 & LED", note: "ESP32-C3 · motion sensor · status LED", step: 3, kind: "parts", boards: [4, 19],
+        parts: [1, 3, 4, 7, 9, 10, 11, 14, 15, 16, 17, 21, 24, 25, 27, 28, 29, 32, 34, 35, 39, 42, 44, 45, 46, 47, 48, 49, 52, 53, 54,   // XIAO
+                0, 8, 12, 13, 18, 19, 22, 30, 31, 33, 37, 40, 50, 51, 55,                                                             // MPU-6050
+                2, 6, 23, 41, 43] },                                                                                                   // LED
+      { label: "Mini breadboard",      note: "Wires the boards together",          step: 4, kind: "focal",   parts: [20] },
+      { label: "Enclosure",            note: "3D printed · houses all the electronics", step: 1, kind: "plastic", parts: [38] }
+    ],
+    steps: ["Assembled", "Lid open", "Battery out", "Electronics out", "Breadboard out"]
+  }
+};
 
-function init(fig) {
+document.querySelectorAll(".explode").forEach(fig => {
+  const config = CONFIGS[fig.dataset.config];
+  if (config) init(fig, config);
+});
+
+function init(fig, { gap: GAP, groups: GROUPS, steps: STEP_NAMES, turn = 0 }) {
   const stage = fig.querySelector(".explode-stage");
   const status = fig.querySelector(".explode-status");
   const svg = fig.querySelector("svg");
@@ -14,16 +54,6 @@ function init(fig) {
   const playBtn = fig.querySelector('[data-act="play"]');
   const root = document.documentElement;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const GROUPS = [
-    { label: "Lid",                  note: "3D printed · closes the top",        step: 1, kind: "plastic", parts: [11] },
-    { label: "Camera, GPS, IMU, buzzer & LED", note: "Pi Camera v2.1 · u-blox GPS", step: 2, kind: "parts", parts: [3, 5, 7, 8, 12, 14, 24, 26] },
-    {                                                                             step: 2, kind: "plastic", parts: [10, 15, 16, 21] },   // upper standoffs
-    { label: "Mounting layer",       note: "3D printed · holds every component", step: 3, kind: "focal",   parts: [2] },
-    {                                                                             step: 3, kind: "plastic", parts: [1, 20, 28, 29] },    // lower standoffs
-    { label: "Raspberry Pi 4",       note: "Model B · runs the alarm and app",   step: 4, kind: "parts",   parts: [0, 4, 6, 9, 13, 17, 18, 22, 23, 25, 27] },
-    { label: "Main casing",          note: "3D printed · five faces",            step: 1, kind: "plastic", parts: [19] }
-  ];
-  const STEP_NAMES = ["Assembled", "Lid off", "Camera, GPS, IMU, buzzer & LED out", "Mounting layer out", "Raspberry Pi out"];
   const LAST = STEP_NAMES.length - 1;
 
   let renderer;
@@ -70,7 +100,7 @@ function init(fig) {
 
   function fail(err) {
     console.error(err);
-    status.textContent = "The 3D model couldn't load. The CAD render at the top of the page shows the same design.";
+    status.textContent = "The 3D model couldn't load. The CAD render above shows the same design.";
   }
 
   async function build(gltf) {
@@ -81,22 +111,30 @@ function init(fig) {
     lastYield = performance.now();
     const parts = [...gltf.scene.children[0].children];
     const pivot = new THREE.Group();
+    pivot.rotation.y = turn;
     scene.add(pivot);
 
     for (const def of GROUPS) {
-      const g = new THREE.Group();
+      // A hinged group sits in a frame whose origin is on the hinge axis, so rotating the frame swings it open.
+      const g = new THREE.Group(), holder = def.hinge ? new THREE.Group() : g;
+      if (def.hinge) {
+        g.position.fromArray(def.hinge.point);
+        holder.position.fromArray(def.hinge.point).negate();
+        g.add(holder);
+      }
       for (const i of def.parts) {
         const part = parts[i];
         if (!part) continue;
         part.traverse(o => {
           if (!o.isMesh) return;
           const c = o.material.color;
-          const isBoard = c && c.r < 0.01 && c.b < 0.01 && c.g > 0.7;
+          const grey = c && Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) < 0.05;
+          const isBoard = c && ((c.r < 0.01 && c.b < 0.01 && c.g > 0.7) || (def.boards?.includes(i) && grey));
           o.material = isBoard ? mats.board : mats[def.kind];
           const big = def.kind !== "parts" || isBoard;
           o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, big ? 30 : 50), big ? inkLine : fineLine));
         });
-        g.add(part);
+        holder.add(part);
         await breathe();
       }
       pivot.add(g);
@@ -105,7 +143,6 @@ function init(fig) {
 
     const box = new THREE.Box3().setFromObject(pivot);
     pivot.position.sub(box.getCenter(new THREE.Vector3()));
-    const GAP = 0.016;
     const up = new THREE.Vector3(0, 1, 0).addScaledVector(viewDir, -viewDir.y).normalize();
     const right = new THREE.Vector3(0, 1, 0).cross(viewDir).normalize();
     scene.updateMatrixWorld(true);
@@ -136,6 +173,7 @@ function init(fig) {
     }
     let top = null;
     [...groups].reverse().forEach(g => {
+      if (g.hinge) return (g.lift = 0);
       g.lift = top === null ? 0 : (top + GAP - g.lo) / up.y;
       top = g.hi + g.lift * up.y;
     });
@@ -191,8 +229,7 @@ function init(fig) {
     camera.position.copy(viewDir).multiplyScalar(2);
     camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld();
-    const saved = groups.map(g => g.obj.position.y);
-    groups.forEach(g => (g.obj.position.y = g.lift));
+    groups.forEach(g => pose(g, 1));
     scene.updateMatrixWorld();
     const ext = new THREE.Box3(), p = new THREE.Vector3();
     groups.forEach(g => {
@@ -200,7 +237,7 @@ function init(fig) {
       for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z])
         ext.expandByPoint(p.set(x, y, z).applyMatrix4(camera.matrixWorldInverse));
     });
-    groups.forEach((g, i) => (g.obj.position.y = saved[i]));
+    groups.forEach(g => pose(g, g.t));
 
     const pad = 28, f = share();
     const s = Math.max((ext.max.x - ext.min.x) / (w * f - pad * 2), (ext.max.y - ext.min.y) / (h - pad * 2));
@@ -214,25 +251,36 @@ function init(fig) {
   }
   new ResizeObserver(resize).observe(stage);
 
+  // t = 0 is assembled (lid closed), t = 1 is fully out (lid open).
+  function pose(g, t) {
+    if (g.hinge) g.obj.rotation[g.hinge.axis] = g.hinge.angle * (1 - t);
+    else g.obj.position.y = g.lift * t;
+  }
+
   const v = new THREE.Vector3();
   function draw() {
     if (!ready || camera.right === 1) return;
     const w = stage.clientWidth, h = stage.clientHeight;
-    groups.forEach(g => (g.obj.position.y = g.lift * g.t));
+    groups.forEach(g => pose(g, g.t));
     renderer.render(scene, camera);
 
     const labelX = w * share() + 12;
     let lastY = -Infinity;
-    groups.forEach(g => {
-      if (!g.labelEl) return;
+    // Labels stack top to bottom in the order their parts appear on screen, so a part that ends up low
+    // (like a lid swung open beside the box) never pushes the others down.
+    const labelled = groups.filter(g => g.labelEl && g.anchor);
+    labelled.forEach(g => {
+      v.copy(g.anchor);
+      g.obj.localToWorld(v).project(camera);
+      g.ax = (v.x + 1) / 2 * w;
+      g.ay = (1 - v.y) / 2 * h;
+    });
+    labelled.sort((a, b) => a.ay - b.ay).forEach(g => {
       const on = step >= g.step && g.t > 0.98;
       g.labelEl.classList.toggle("on", on);
       g.line.classList.toggle("on", on);
       g.dot.classList.toggle("on", on);
-      if (!g.anchor) return;
-      v.copy(g.anchor);
-      g.obj.localToWorld(v).project(camera);
-      const ax = (v.x + 1) / 2 * w, ay = (1 - v.y) / 2 * h;
+      const ax = g.ax, ay = g.ay;
       let ly = ay;
       if (on) { ly = Math.max(ay, lastY + g.labelEl.offsetHeight + 8); lastY = ly; }
       g.labelEl.style.transform = `translate(${labelX}px, ${ly - 10}px)`;

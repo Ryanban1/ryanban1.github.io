@@ -22,7 +22,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { --header-h: 88px; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 24px); }
 body {
   font-family: var(--font); font-size: 1rem; line-height: 1.6;
   background: var(--bg); color: var(--ink);
@@ -44,6 +44,9 @@ h1 { font-size: 1.75rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.
 h2 { font-size: 0.95rem; font-weight: 600; line-height: 1.4; }
 h3 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
 
+/* The menu bar stays at the top while you scroll; a hairline appears under it once the page moves */
+header { position: sticky; top: 0; z-index: 50; background: var(--bg); box-shadow: 0 1px 0 transparent; transition: box-shadow .2s; }
+header.scrolled { box-shadow: 0 1px 0 var(--line); }
 header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; }
 .home-link { color: var(--ink); font-weight: 600; }
 .home-link:hover { text-decoration: none; color: var(--accent); }
@@ -193,7 +196,7 @@ footer a:hover { color: var(--ink); }
 
 /* Section headings follow you through their section's text (desktop only: on phones they'd cover the text) */
 @media (min-width: 641px) {
-  .sec > h2 { position: sticky; top: 24px; align-self: start; }
+  .sec > h2 { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; }
 }
 
 /* Projects page. Narrow screens: one column, each piece of media under its section (via the order numbers).
@@ -213,7 +216,7 @@ footer a:hover { color: var(--ink); }
   .case-media { display: flex; flex-direction: column; gap: 48px; padding: 56px 0 40px; }
   .media-slot, .media-slot:first-child { flex: 1 0 auto; margin: 0; }
   .media-slot:first-child { flex-grow: 0; }   /* the diagram follows the CAD image right away; the spare room goes further down */
-  .media-slot > * { position: sticky; top: 24px; }
+  .media-slot > * { position: sticky; top: calc(var(--header-h) + 24px); }
 }
 
 /* Results spans the whole projects page, centered, with large numbers */
@@ -230,3 +233,6 @@ footer a:hover { color: var(--ink); }
 /* Skills: groups on the left, lists in one aligned column that wraps */
 .rows.skills li { display: grid; grid-template-columns: 11.5em 1fr; gap: 16px; }   /* every list starts at the same line */
 .rows.skills .right { white-space: normal; }
+
+.chart { padding: 16px 12px 8px; border-radius: 10px; background: var(--faint); }
+.chart svg { display: block; width: 100%; height: auto; }

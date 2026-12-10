@@ -3,6 +3,18 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
 
+  // Sticky menu bar: share its height with the CSS (sticky headings and anchor jumps sit below it)
+  // and show the divider line once the page has scrolled.
+  const header = $("header");
+  if (header) {
+    const setHeight = () => root.style.setProperty("--header-h", header.offsetHeight + "px");
+    setHeight();
+    if (window.ResizeObserver) new ResizeObserver(setHeight).observe(header);
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
